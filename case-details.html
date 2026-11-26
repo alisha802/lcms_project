@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Progression Dossier | LCMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #14213D;
+        }
+
+        /* ---------- SIDEBAR ---------- */
+        .logo-text {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 26px;
+        }
+
+        .logo-text:hover {
+            color: #c5a15b;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: #14213d;
+            padding: 20px 15px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar h3 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar h3 i {
+            color: #c5a15b;
+        }
+
+        .sidebar h3 span {
+            background: #3a3a3a;
+            color: #c5a15b;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        .sidebar p {
+            color: #8a94a8;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 20px 0 8px 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: 0px 0px 2px black;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #1b2a4e;
+            color: white;
+            border-left: 3px solid #c5a15b;
+        }
+
+        .sidebar a.active i {
+            color: #c5a15b;
+        }
+
+        .sidebar a i {
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover i {
+            color: #c5a15b;
+        }
+
+        /* ---------- MAIN ---------- */
+        .main-content {
+            margin-left: 260px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .topbar-left,
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #14213D;
+        }
+        .lawyer-view {
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 6px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #14213D;
+            text-decoration: none;
+        }
+
+        .lawyer-view i {
+            color: #c5a15b;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #14213D;
+        }
+
+        .profile-btn img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #c5a15b;
+        }
+        .text {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .text a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        .text a:hover {
+            color: #c5a15b;
+        }
+
+        .text b {
+            color: #14213D;
+            font-weight: 600;
+         }
+         .back-link {
+            color: #6b7280;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #c5a15b;
+        }.btn-dark-main {
+            background: #14213D;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #14213D;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .btn-dark-main:hover {
+            background: #1b2f57;
+            color: #c5a15b;
+        }
+
+        .btn-light-main {
+            background: white;
+            color: #14213D;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e5e7eb;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .btn-light-main:hover {
+            background: #14213D;
+            color: white;
+        }
+
+        .btn-gold {
+            background: #d4b06a;
+            color: #14213D;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d4b06a;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #c5a15b;
+            border-color: #c5a15b;
+        }
+
+        /* ---------- TOP CASE CARD ---------- */
+        .case-head {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid #d4b06a;
+            border-radius: 14px;
+            padding: 26px 30px;
+        }
+
+        .case-no-badge {
+            background: #f5efe0;
+            color: #c5a15b;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .case-status-badge {
+            background: #fdf3d9;
+            color: #b45309;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .case-status-badge span {
+            color: #f59e0b;
+            margin-right: 4px;
+        }
+
+        .case-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 18px 0 10px;
+        }
+
+        .case-desc {
+            color: #6b7280;
+            font-size: 14px;
+            margin: 0 0 24px;
+            line-height: 1.7;
+            max-width: 860px;
+        }
+
+        .case-meta {
+            background: #fafbfc;
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+
+        .meta-label {
+            color: #6b7280;
+            font-size: 12px;
+            margin: 0 0 4px;
+        }
+
+        .meta-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .meta-value.gold {
+            color: #c5a15b;
+        }
+
+        /* ---------- WHITE BOXES ---------- */
+        .box {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 26px 28px;
+        }
+
+        .box-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .box-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .box-title i {
+            color: #d4b06a;
+            margin-right: 6px;
+        }
+
+        .box-sub {
+            color: #6b7280;
+            font-size: 13px;
+            margin: 4px 0 0;
+        }
+
+        /* ---------- TIMELINE ---------- */
+        .timeline {
+            position: relative;
+            padding-left: 34px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -34px;
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #d4b06a;
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px #d4b06a;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: #fafbfc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
+        }
+
+        .timeline-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .timeline-date {
+            color: #6b7280;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .logged-by {
+            color: #6b7280;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .logged-by b {
+            font-weight: 600;
+        }
+
+        .timeline-text {
+            margin: 0 0 0 14px;
+            line-height: 1.7;
+        }
+
+        .next-badge {
+            display: inline-block;
+            background: #f5efe0;
+            color: #a8842f;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        /* ---------- MATTER DETAILS ---------- */
+        .detail-label {
+            color: #6b7280;
+            font-size: 13px;
+            margin: 0 0 3px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            margin: 0 0 18px;
+        }
+
+        .open-vault {
+            color: #c5a15b;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .open-vault:hover {
+            color: #a8842f;
+        }
+
+        /* ---------- FILES ---------- */
+        .file-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .file-row:first-of-type {
+            padding-top: 0;
+        }
+
+        .file-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .file-icon {
+            color: #ef4444;
+            font-size: 20px;
+        }
+
+        .file-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .file-size {
+            color: #6b7280;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .download-btn {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            color: #14213D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #14213D;
+            color: white;
+        }
+
+        /* ---------- MODAL ---------- */
+        .modal-content {
+            border: none;
+            border-radius: 14px;
+        }
+
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #14213D;
+        }
+
+        .modal-title i {
+            color: #d4b06a;
+            margin-right: 6px;
+        }
+
+        .form-label {
+            color: #14213D;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        .modal input:focus,
+        .modal select:focus,
+        .modal textarea:focus,
+        .modal button:focus,
+        .modal .btn-close:focus {
+            background-color: #ffffff ;
+            border-color: #14213d ;
+            box-shadow: none ;
+            outline: none;
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                left: -260px;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .lawyer-view,
+            .profile-name {
+                display: none;
+            }
+
+            .case-head,
+            .box {
+                padding: 20px;
+            }
+        }
+         </style>
+</head>
+<body>
+
+<!--  SIDEBAR -->
+<div class="sidebar">
+
+    <h3><i class="fa-solid fa-scale-balanced"></i> <b class="logo-text">Qanoon</b> <span>LAWYER</span></h3>
+
+    <p>CHAMBERS OVERVIEW</p>
+    <a href="Lawyer(dashboard).html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+
+    <p>PRACTICE MANAGEMENT</p>
+    <a href="cases.html"><i class="bi bi-briefcase-fill"></i> My Cases</a>
+    <a href="clients.html"><i class="bi bi-people-fill"></i> Clients</a>
+    <a href="hearings.html"><i class="bi bi-calendar3"></i> Hearing Schedule</a>
+    <a href="appointments.html" ><i class="bi bi-calendar-check"></i> Appointments</a>
+
+    <p>VAULT & CLIENT MEMOS</p>
+    <a href="documents.html"><i class="bi bi-folder2-open"></i> Documents Vault</a>
+    <a href="recordings.html" ><i class="bi bi-mic"></i> Voice Recordings</a>
+    <a href="notifications.html"><i class="bi bi-bell-fill"></i> Notifications</a>
+
+    <p>COUNSEL ACCOUNT</p>
+    <a href="profile.html" class="active"><i class="bi bi-person-vcard"></i> My Profile</a>
+
+</div>
+
+<!--  MAIN CONTENT  -->
+<div class="main-content">
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="menu-btn"><i class="bi bi-list"></i></button>
+           <div class="mt-2">
+            <a href="cases.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Caseload</a>
+           </div>
+        </div>
+        <div class="topbar-right">
+            <a  class="lawyer-view"><i class="fa-solid fa-gavel"></i> Lawyer View</a>
+            <div class="dropdown">
+                <button class="profile-btn" data-bs-toggle="dropdown">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah">
+                    <span class="profile-name">Sarah Jenkins, Esq.</span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="profile.html">My Profile</a>
+                    <a class="dropdown-item" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+     <div class="p-4">
+
+        <!-- CASE HEADER CARD  -->
+        <div class="case-head mb-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="case-no-badge">LHC-2026-0744</span>
+                    <span class="case-status-badge"><span>&</span> Under Review</span>
+                </div>
+
+                <button class="btn-gold" data-bs-toggle="modal" data-bs-target="#milestoneModal">
+                    <i class="bi bi-plus-circle-fill"></i> Log Progress Update
+                </button>
+            </div>
+
+            <h1 class="case-title">Property Dispute: Ayesha Khan vs. Defence Housing Authority</h1>
+            <p class="case-desc">Dispute over plot allotment cancellation, registry transfer verification, and recovery of possession involving a commercial plot of 1 kanal in DHA Lahore.</p>
+
+            <div class="case-meta">
+                <div class="row g-4 g-3">
+                    <div class="col-md-3">
+                        <p class="meta-label">Client Represented</p>
+                        <p class="meta-value">Ayesha Khan</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="meta-label">Jurisdiction &amp; Court</p>
+                        <p class="meta-value">Lahore High Court, Lahore</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="meta-label">Opposing Counsel</p>
+                        <p class="meta-value">Advocate Tariq Mehmood</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="meta-label">Next Court Session</p>
+                        <p class="meta-value gold">2026-11-25 (02:00 PM)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!--  HISTORY + DETAILS  -->
+        <div class="row g-4">
+
+            <!-- Left: Case Progress History -->
+            <div class="col-lg-8">
+                <div class="box">
+
+                    <div class="box-head">
+                        <div>
+                            <h5 class="box-title"><i class="fa-solid fa-timeline"></i> Case Progress History</h5>
+                            <p class="box-sub">Chronological ledger of filed motions, orders, and depositions</p>
+                        </div>
+                        <button class="btn-light-main" data-bs-toggle="modal" data-bs-target="#milestoneModal">
+                            <i class="bi bi-pencil-fill"></i> Add Milestone
+                        </button>
+                    </div>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h6 class="timeline-title">Stay Order Application Filed</h6>
+                                <span class="timeline-date"><i class="bi bi-clock"></i> 2026-10-11</span>
+                            </div>
+                            <p class="logged-by">Logged by: <b>Sarah Jenkins, Esq.</b></p>
+                            <p class="timeline-text">Stay application filed against the cancellation of plot allotment, and the court issued notice to the Defence Housing Authority for reply.</p>
+                            <span class="next-badge"><i class="bi bi-calendar-event-fill"></i> Next Hearing: 2026-11-25</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right: Details + Files -->
+            <div class="col-lg-4">
+
+                <!-- Matter Details -->
+                <div class="box mb-4">
+                    <div class="box-head">
+                        <h5 class="box-title"><i class="bi bi-info-circle-fill"></i> Matter Details</h5>
+                    </div>
+
+                    <p class="detail-label">Case Classification</p>
+                    <p class="detail-value">Civil &amp; Property Law</p>
+
+                    <p class="detail-label">Initial Filing Date</p>
+                    <p class="detail-value">2026-03-10</p>
+
+                    <p class="detail-label">Presiding Judge</p>
+                    <p class="detail-value">Justice Muhammad Tariq</p>
+
+                    <p class="detail-label">Designated Courtroom</p>
+                    <p class="detail-value mb-0">Court Room 5, Lahore High Court</p>
+                </div>
+
+                <!-- Evidentiary Files -->
+                <div class="box">
+                    <div class="box-head">
+                        <h5 class="box-title"><i class="bi bi-file-earmark-pdf-fill"></i> Evidentiary Files</h5>
+                        <a href="documents.html" class="open-vault">Open Vault</a>
+                    </div>
+
+                    <div class="file-row">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-file-earmark-pdf-fill file-icon"></i>
+                            <div>
+                                <p class="file-name">Plot_Allotment_Letter.pdf</p>
+                                <p class="file-size">3.4 MB</p>
+                            </div>
+                        </div>
+                        <a href="#" class="download-btn"><i class="bi bi-download"></i></a>
+                    </div>
+
+                    <div class="file-row">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-file-earmark-pdf-fill file-icon"></i>
+                            <div>
+                                <p class="file-name">Registry_Transfer_Deed.pdf</p>
+                                <p class="file-size">12.8 MB</p>
+                            </div>
+                        </div>
+                        <a href="#" class="download-btn"><i class="bi bi-download"></i></a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP: LOG CASE MILESTONE UPDATE  -->
+
+<div class="modal fade" id="milestoneModal" >
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 580px;">
+        <div class="modal-content">
+
+            <form action="case-details.html" method="post">
+
+                <div class="modal-header p-4 p-3">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square"></i> Log Case Milestone Update
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4 p-3">
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label class="form-label">Milestone Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="e.g. Reply Filed by Defence Housing Authority" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Update Case Status</label>
+                            <select class="form-select">
+                                <option>In Progress</option>
+                                <option>Scheduled</option>
+                                <option selected>Under Review</option>
+                                <option>Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Next Court Hearing Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Progress Notes &amp; Summary <span class="text-danger">*</span></label>
+                            <textarea class="form-control" rows="4"
+                                placeholder="Write what happened in court, documents submitted to the judge, or settlement talks..." required></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer p-4 p-3">
+                    <button type="button" class="btn-light-main" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn-dark-main">
+                        <i class="bi bi-check-lg"></i> Append to Timeline
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
